@@ -12,7 +12,7 @@ using Microsoft.Win32;
 using static Engine;
 using Path=System.IO.Path;
 
-class Volt:Window {
+partial class Volt:Window {
     const string Cyan="#50E9D3",Purple="#B498FF",White="#F6F6FF",Muted="#ACACC5",PanelBg="#191A29";
     static SolidColorBrush B(string c)=>new((Color)ColorConverter.ConvertFromString(c));
     static TextBlock T(string s,double size=14,string color=White,bool bold=false)=>new(){
@@ -51,8 +51,8 @@ class Volt:Window {
     readonly Engine pc=new();
     readonly StackPanel body=Stack(),nav=Stack();
     readonly TextBlock state=T("",13,Cyan,true),live=T("",13,Muted),note=T("",14,Cyan);
-    readonly string[] pages={"Overview","Session","Graphics","Network","Benchmarks","Recovery"};
-    readonly string[] icons={"\uE80F","\uE945","\uE7F4","\uE968","\uE9D2","\uE777"};
+    readonly string[] pages={"Overview","Session","Graphics","Network","Benchmarks","Recovery","Quick check"};
+    readonly string[] icons={"\uE80F","\uE945","\uE7F4","\uE968","\uE9D2","\uE777","\uE9D9"};
     readonly string[] profiles={"Competitive","Warzone","Balanced","Low memory"};
     int page,profile,hz,tick;
     bool seen,busy,testing,capture,power,mode=true,auto=true;
@@ -72,7 +72,7 @@ class Volt:Window {
         root.ColumnDefinitions.Add(new(){Width=new GridLength(208)});root.ColumnDefinitions.Add(new());
         DockPanel rail=new(){Background=B("#141521"),LastChildFill=true};
         root.Children.Add(rail);
-        var foot=Stack(T("●   LOCAL ONLY",11,Cyan,true),T("VOLT   /   v0.2.0",12,Muted));
+        var foot=Stack(T("●   LOCAL ONLY",11,Cyan,true),T("VOLT   /   v0.3.0",12,Muted));
         foot.Margin=new(26,10,0,24);DockPanel.SetDock(foot,Dock.Bottom);rail.Children.Add(foot);
         nav.Margin=new(16,28,8,0);rail.Children.Add(nav);
         var right=new DockPanel{Margin=new(30,23,15,10)};Grid.SetColumn(right,1);root.Children.Add(right);
@@ -89,10 +89,10 @@ class Volt:Window {
         DispatcherTimer timer=new(){Interval=TimeSpan.FromSeconds(1)};
         timer.Tick+=async(_,_)=>{
             pc.Sample();Update();
-            if(++tick%2==0&&!busy){
-                busy=true;try{gpu=await Task.Run(Graphics);}catch{gpu=-1;}finally{busy=false;}
-            }
+            if(clock.IsRunning&&clock.Elapsed.TotalSeconds>=60)FinishCheck();
+            if(++tick%2==0)await Poll();
         };timer.Start();
+        Closed+=(_,_)=>{timer.Stop();sensors.Dispose();};
         Closing+=(_,e)=>{
             if(Active&&owned)try{Restore();}catch(Exception ex){e.Cancel=MessageBox.Show(ex.Message+"\nExit with backup retained?","VOLT",MessageBoxButton.YesNo)!=MessageBoxResult.Yes;}
         };
@@ -106,7 +106,7 @@ class Volt:Window {
         }
         if(owned&&playing)seen=true;
         state.Text=Active?(owned?"●   SESSION ACTIVE":"●   BACKUP FOUND"):"●   STANDBY";
-        live.Text=playing?"cod.exe running":$"CPU  {Pct(pc.Cpu)}     RAM  {Pct(pc.Ram)}";
+        live.Text=clock.IsRunning?$"Recording   /   {(int)clock.Elapsed.TotalSeconds}s":latest?[3]>=0?$"GPU  {latest[3]:0} °C    /    CPU  {Pct(pc.Cpu)}":playing?"cod.exe running":$"CPU  {Pct(pc.Cpu)}     RAM  {Pct(pc.Ram)}";
         samples.Add((pc.Cpu,gpu,pc.Ram));if(samples.Count>60)samples.RemoveAt(0);
         foreach(var f in refresh)f();
     }
@@ -125,7 +125,7 @@ class Volt:Window {
         }
         body.Children.Add(T(pages[page],30,White,true));
         body.Children.Add(new Border{Height=14});
-        switch(page){case 0:Home();break;case 1:Session();break;case 2:GraphicsPage();break;case 3:Network();break;case 4:Bench();break;case 5:Recovery();break;}
+        switch(page){case 0:Home();break;case 1:Session();break;case 2:GraphicsPage();break;case 3:Network();break;case 4:Bench();break;case 5:Recovery();break;case 6:CheckPage();break;}
         state.Text=Active?(owned?"●   SESSION ACTIVE":"●   BACKUP FOUND"):"●   STANDBY";
     }
     Border Meter(string title,string color,Func<(double cpu,double gpu,double ram),double> pick){
@@ -160,7 +160,7 @@ class Volt:Window {
         var banner=Card(hero,24);banner.Background=new LinearGradientBrush(B("#211B3D").Color,B("#37236B").Color,0);
         body.Children.Add(banner);
         PresetCard();
-        body.Children.Add(Row(Meter("CPU   /   LOAD",Purple,x=>x.cpu),Meter("GPU   /   3D",Cyan,x=>x.gpu),Meter("RAM   /   IN USE","#F6BB80",x=>x.ram)));
+        body.Children.Add(Row(Meter("CPU   /   LOAD",Purple,x=>x.cpu),Meter("GPU   /   LOAD",Cyan,x=>x.gpu),Meter("RAM   /   IN USE","#F6BB80",x=>x.ram)));
         var advice=T("",14,Muted);void Analyze(){
             var a=samples.TakeLast(15).ToList();
             advice.Text=a.Count<5?"Collecting system load…":a.Average(x=>x.ram)>88?"Memory pressure is high. Close unused apps before testing.":a.Average(x=>x.gpu)>93?"3D load is high. Test a lower render resolution.":a.Average(x=>x.cpu)>85?"CPU load is high. Try a frame cap and check background tasks.":"No sustained high load detected. Compare results during a match.";
@@ -287,6 +287,7 @@ class Volt:Window {
         body.Children.Add(T("This sends ICMP requests to the selected host. The default is Cloudflare, not a game server. Jitter is the mean absolute difference between consecutive replies.",14,Muted));
     }
     void Bench(){
+        body.Children.Add(Btn("Open lightweight sensor check   →",()=>Render(6),true));
         body.Children.Add(Card(Stack(T("Frame-time comparison",21,White,true),
             T("Import a PresentMon-style CSV with MsBetweenPresents or FrameTime in milliseconds. Use one game process and the same route for each run.",14,Muted),
             T("Run label   /   "+profiles[profile],14,Purple),
@@ -326,13 +327,13 @@ class Volt:Window {
         using var mutex=new Mutex(true,"OnlyCredit.Volt.Session",out bool first);
         if(!first)return 1;
         if(args.Contains("--test")){
-            TestRestore();Config.Test();Preset.Test();
+            Sensors.Test();TestRestore();Config.Test();Preset.Test();
             var data=Parse(new[]{"FrameTime"}.Concat(Enumerable.Repeat("10",99)).Append("20"));
             if(data.low!=50||Math.Abs(data.avg-99.0099)>.01)return 2;
             var engine=new Engine();engine.Sample();if(engine.Total<=0)return 3;
             var app=new Application();var win=new Volt();
             win.Show();win.UpdateLayout();
-            foreach(int i in new[]{1,2,3,4,5,0}){win.Render(i);win.UpdateLayout();}
+            foreach(int i in new[]{1,2,3,4,5,6,0}){win.Render(i);win.UpdateLayout();}
             win.demo=true;win.video="Example graphics adapter";win.hz=165;
             win.samples.Clear();
             var rand=new Random(15);

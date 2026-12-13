@@ -2,9 +2,15 @@
 
 A Windows x64 performance dashboard and settings editor for Call of Duty.
 
-[Download the Windows preview](https://github.com/OnlyCredit/VOLT/releases/tag/v0.2.0) · [Release checksums](https://github.com/OnlyCredit/VOLT/releases/download/v0.2.0/SHA256SUMS.txt)
+[Download the Windows preview](https://github.com/OnlyCredit/VOLT/releases/tag/v0.3.0) · [Release checksums](https://github.com/OnlyCredit/VOLT/releases/download/v0.3.0/SHA256SUMS.txt)
 
 ![VOLT overview with simulated sensor readings](preview.png)
+
+## Quick check
+
+Start a 60-second passive recording and play normally. Stop early or let it finish. Compare live values with run averages and peaks, then export a local CSV before starting another run. This measures system activity without rendering a synthetic workload. Use Benchmarks for frame-time CSV comparisons.
+
+NVIDIA sensor data comes from the installed system NVML library on adapter 0. Fan target is a percentage, not measured RPM. GPU load falls back to Windows 3D activity. CPU temperature is the maximum available CPU reading from an existing Libre Hardware Monitor WMI provider. Missing readings are excluded from summaries. No driver installation or administrator access is requested.
 
 ## COD26 FPS preset
 

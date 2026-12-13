@@ -10,7 +10,7 @@
 <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
 <ApplicationIcon>volt.ico</ApplicationIcon>
-<Version>0.2.0</Version>
+<Version>0.3.0</Version>
 <DebugType>none</DebugType>
 </PropertyGroup>
 <ItemGroup><EmbeddedResource Include="FPS.txt" LogicalName="FPS.txt"/></ItemGroup>
