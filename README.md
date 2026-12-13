@@ -2,9 +2,15 @@
 
 A Windows x64 performance dashboard and settings editor for Call of Duty.
 
-[Download the Windows preview](https://github.com/OnlyCredit/VOLT/releases/tag/v0.1.0) · [Release checksums](https://github.com/OnlyCredit/VOLT/releases/download/v0.1.0/SHA256SUMS.txt)
+[Download the Windows preview](https://github.com/OnlyCredit/VOLT/releases/tag/v0.2.0) · [Release checksums](https://github.com/OnlyCredit/VOLT/releases/download/v0.2.0/SHA256SUMS.txt)
 
 ![VOLT overview with simulated sensor readings](preview.png)
+
+## COD26 FPS preset
+
+Close the game, then select **Apply FPS preset** on Overview or Graphics. VOLT finds %LOCALAPPDATA%/Activision/Call of Duty/Players/s.1.0.cod26.txt and backs it up locally before editing. Restore from Graphics. If the game has never created this file, launch it once and exit.
+
+The preset disables the FPS cap, sets the stored game/menu/background limits to 250/120/30 and adjusts effects, textures, shadows, motion blur and geometry. See FPS.txt for the exact allowlist. Only unique matching settings are edited. Hardware detection, GPU-specific features including DLSS, display settings, audio, input and unrelated preferences stay as they were. A previous full-file replacement requires your own original backup to recover lost preferences. This preset is independent of the four manual guides.
 
 ## First session
 

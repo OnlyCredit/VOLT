@@ -72,7 +72,7 @@ class Volt:Window {
         root.ColumnDefinitions.Add(new(){Width=new GridLength(208)});root.ColumnDefinitions.Add(new());
         DockPanel rail=new(){Background=B("#141521"),LastChildFill=true};
         root.Children.Add(rail);
-        var foot=Stack(T("●   LOCAL ONLY",11,Cyan,true),T("VOLT   /   v0.1.0",12,Muted));
+        var foot=Stack(T("●   LOCAL ONLY",11,Cyan,true),T("VOLT   /   v0.2.0",12,Muted));
         foot.Margin=new(26,10,0,24);DockPanel.SetDock(foot,Dock.Bottom);rail.Children.Add(foot);
         nav.Margin=new(16,28,8,0);rail.Children.Add(nav);
         var right=new DockPanel{Margin=new(30,23,15,10)};Grid.SetColumn(right,1);root.Children.Add(right);
@@ -159,6 +159,7 @@ class Volt:Window {
             T(Active?"Original settings saved locally.":"Tune Windows for your next match.",14,Muted),action));
         var banner=Card(hero,24);banner.Background=new LinearGradientBrush(B("#211B3D").Color,B("#37236B").Color,0);
         body.Children.Add(banner);
+        PresetCard();
         body.Children.Add(Row(Meter("CPU   /   LOAD",Purple,x=>x.cpu),Meter("GPU   /   3D",Cyan,x=>x.gpu),Meter("RAM   /   IN USE","#F6BB80",x=>x.ram)));
         var advice=T("",14,Muted);void Analyze(){
             var a=samples.TakeLast(15).ToList();
@@ -225,7 +226,21 @@ class Volt:Window {
         if(MessageBox.Show(path+"\n\n"+string.Join("\n",patch.edits)+"\n\nSave until manually restored? Cloud sync may copy these edits.","Graphics preview",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
         Config.Save(path,bytes,patch.data);Render();Alert("Saved. Verify in the game menu. Restore from Graphics.");
     }
+    void PresetCard(){
+        var button=Btn(Config.Active?"View graphics backup":"Apply FPS preset",()=>{
+            if(Config.Active){Render(2);return;}
+            int count=Preset.Apply();
+            Render();
+            Alert(count==0?"All recognized settings already match. No file changed.":$"Applied {count} settings. Restore the backup in Graphics.");
+        },true);
+        var row=new DockPanel();
+        DockPanel.SetDock(button,Dock.Right);row.Children.Add(button);
+        row.Children.Add(Stack(T("COD26   /   FPS preset",16,Cyan,true),
+            T("Uncaps FPS and lowers effects. Keeps GPU, display and audio settings.",13,Muted)));
+        body.Children.Add(Card(row,14));
+    }
     void GraphicsPage(){
+        PresetCard();
         Profiles();
         string[][] rows={
             new[]{"Native • 100%","Low","Low","Off","Match your stable FPS"},
@@ -311,7 +326,7 @@ class Volt:Window {
         using var mutex=new Mutex(true,"OnlyCredit.Volt.Session",out bool first);
         if(!first)return 1;
         if(args.Contains("--test")){
-            TestRestore();Config.Test();
+            TestRestore();Config.Test();Preset.Test();
             var data=Parse(new[]{"FrameTime"}.Concat(Enumerable.Repeat("10",99)).Append("20"));
             if(data.low!=50||Math.Abs(data.avg-99.0099)>.01)return 2;
             var engine=new Engine();engine.Sample();if(engine.Total<=0)return 3;
