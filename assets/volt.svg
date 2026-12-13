@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="326" viewBox="0 0 1200 326">
+<defs>
+<linearGradient id="bg"><stop stop-color="#0c0e1c"/><stop offset="1" stop-color="#281950"/></linearGradient>
+<linearGradient id="wave"><stop stop-color="#9f72ff" stop-opacity="0"/><stop offset=".36" stop-color="#ab85ff"/><stop offset="1" stop-color="#4ff5df"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b5afff" opacity=".2"/></pattern>
+<clipPath id="edge"><rect width="1200" height="326" rx="22"/></clipPath></defs>
+<g clip-path="url(#edge)">
+<rect width="1200" height="326" fill="url(#bg)"/><rect x="560" width="640" height="326" fill="url(#dots)"/>
+<g fill="none" stroke="url(#wave)" stroke-width="1.65"><path d="M420 310 C665 310 687 18 840 136 S1060 315 1260 58" opacity="0.95"/>
+<path d="M420 313 C665 304 687 27 840 139 S1060 306 1260 62" opacity="0.94"/>
+<path d="M420 316 C665 298 687 36 840 142 S1060 297 1260 66" opacity="0.93"/>
+<path d="M420 319 C665 292 687 45 840 145 S1060 288 1260 70" opacity="0.91"/>
+<path d="M420 322 C665 286 687 54 840 148 S1060 279 1260 74" opacity="0.90"/>
+<path d="M420 325 C665 280 687 63 840 151 S1060 270 1260 78" opacity="0.89"/>
+<path d="M420 328 C665 274 687 72 840 154 S1060 261 1260 82" opacity="0.88"/>
+<path d="M420 331 C665 268 687 81 840 157 S1060 252 1260 86" opacity="0.87"/>
+<path d="M420 334 C665 262 687 90 840 160 S1060 243 1260 90" opacity="0.85"/>
+<path d="M420 337 C665 256 687 99 840 163 S1060 234 1260 94" opacity="0.84"/>
+<path d="M420 340 C665 250 687 108 840 166 S1060 225 1260 98" opacity="0.83"/>
+<path d="M420 343 C665 244 687 117 840 169 S1060 216 1260 102" opacity="0.82"/>
+<path d="M420 346 C665 238 687 126 840 172 S1060 207 1260 106" opacity="0.81"/>
+<path d="M420 349 C665 232 687 135 840 175 S1060 198 1260 110" opacity="0.79"/>
+<path d="M420 352 C665 226 687 144 840 178 S1060 189 1260 114" opacity="0.78"/>
+<path d="M420 355 C665 220 687 153 840 181 S1060 180 1260 118" opacity="0.77"/>
+<path d="M420 358 C665 214 687 162 840 184 S1060 171 1260 122" opacity="0.76"/>
+<path d="M420 361 C665 208 687 171 840 187 S1060 162 1260 126" opacity="0.75"/>
+<path d="M420 364 C665 202 687 180 840 190 S1060 153 1260 130" opacity="0.73"/>
+<path d="M420 367 C665 196 687 189 840 193 S1060 144 1260 134" opacity="0.72"/>
+<path d="M420 370 C665 190 687 198 840 196 S1060 135 1260 138" opacity="0.71"/>
+<path d="M420 373 C665 184 687 207 840 199 S1060 126 1260 142" opacity="0.70"/>
+<path d="M420 376 C665 178 687 216 840 202 S1060 117 1260 146" opacity="0.69"/>
+<path d="M420 379 C665 172 687 225 840 205 S1060 108 1260 150" opacity="0.67"/>
+<path d="M420 382 C665 166 687 234 840 208 S1060 99 1260 154" opacity="0.66"/>
+<path d="M420 385 C665 160 687 243 840 211 S1060 90 1260 158" opacity="0.65"/>
+<path d="M420 388 C665 154 687 252 840 214 S1060 81 1260 162" opacity="0.64"/>
+<path d="M420 391 C665 148 687 261 840 217 S1060 72 1260 166" opacity="0.63"/>
+<path d="M420 394 C665 142 687 270 840 220 S1060 63 1260 170" opacity="0.61"/>
+<path d="M420 397 C665 136 687 279 840 223 S1060 54 1260 174" opacity="0.60"/>
+<path d="M420 400 C665 130 687 288 840 226 S1060 45 1260 178" opacity="0.59"/>
+<path d="M420 403 C665 124 687 297 840 229 S1060 36 1260 182" opacity="0.58"/>
+<path d="M420 406 C665 118 687 306 840 232 S1060 27 1260 186" opacity="0.57"/>
+<path d="M420 409 C665 112 687 315 840 235 S1060 18 1260 190" opacity="0.55"/>
+<path d="M420 412 C665 106 687 324 840 238 S1060 9 1260 194" opacity="0.54"/>
+<path d="M420 415 C665 100 687 333 840 241 S1060 0 1260 198" opacity="0.53"/>
+<path d="M420 418 C665 94 687 342 840 244 S1060 -9 1260 202" opacity="0.52"/>
+<path d="M420 421 C665 88 687 351 840 247 S1060 -18 1260 206" opacity="0.51"/></g>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="66" y="67" fill="#57efd8" font-size="17" font-weight="700" letter-spacing="4">ONLYCREDIT   /   WINDOWS x64</text>
+<g transform="translate(63 106) scale(2.95)"><path d="M0 2H10L17 18 12 29Z" fill="#50e9d3"/><path d="M23 2H36L16 33 20 16H15Z" fill="#ad8aff"/></g>
+<text x="188" y="199" fill="#faf9ff" font-size="122" font-weight="900" letter-spacing="5">VOLT</text>
+<text x="65" y="265" fill="#d4cfee" font-size="29">Call of Duty performance tools</text>
+</g></g></svg>
